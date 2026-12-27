@@ -1,0 +1,67 @@
+spring:
+  application:
+    name: expense-tracker-api
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate          # schema is owned by Flyway, never by Hibernate
+    properties:
+      hibernate:
+        jdbc.time_zone: UTC
+        type.preferred_instant_jdbc_type: TIMESTAMP
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  jackson:
+    default-property-inclusion: always
+    serialization:
+      write-dates-as-timestamps: false
+  mvc:
+    problemdetails:
+      enabled: false
+
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+  forward-headers-strategy: framework   # honour X-Forwarded-* from the hosting proxy (Railway)
+  error:
+    include-stacktrace: never
+    include-message: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  timezone: ${APP_TIMEZONE:Asia/Kolkata}
+  jwt:
+    secret: ${JWT_SECRET}                 # >= 32 bytes, base64 or plain text; never committed
+    access-token-minutes: 15
+    refresh-token-days: 14
+  cookie:
+    name: pfm_refresh
+    secure: ${COOKIE_SECURE:true}
+    same-site: ${COOKIE_SAMESITE:Lax}     # use None only if the SPA calls the API cross-site
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
+  recurring:
+    cron: "0 5 0 * * *"                   # every day 00:05 in app.timezone
+    enabled: true
+
+logging:
+  level:
+    root: INFO
+    com.expensetracker: INFO

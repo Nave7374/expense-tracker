@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Personal Finance Manager (PFM)
 
 Multi-user income and expense tracker. Implements SRS **PFM-PID-SRS-001 v1.0** (`docs/project-requirements.docx` once you copy it in).
@@ -48,3 +49,6 @@ Every FR/BR/AC from the SRS is mapped in `docs/requirements-traceability.md`. Op
 
 ## Security highlights
 BCrypt(12) passwords · 15-min JWT access token held in memory only · 14-day refresh token in an HttpOnly cookie, stored hashed, rotated on every use with reuse detection · every query scoped by the authenticated user, foreign ids return 404 · composite FKs `(id,user_id)` stop cross-user references at the database level · safe error bodies with request ids · CSV formula-injection guard · secrets only via environment variables.
+=======
+# expense-tracker
+>>>>>>> 2ab586a28490b075aa7a766c4f7e93fa1fcddfe1
